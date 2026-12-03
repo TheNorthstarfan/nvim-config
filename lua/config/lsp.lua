@@ -1,4 +1,7 @@
 -- this makes it so code stuff is only shown if an LSP is available
+vim.api.nvim_create_user_command("LSPHover", function()
+  vim.lsp.buf.hover()
+end, { nargs = "*" })
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local buf = args.buf
@@ -26,6 +29,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     require("which-key").add({
       { "<leader>c", group = "Code", buffer = buf },
     })
+    vim.bo[buf].keywordprg = ":LSPHover"
   end,
 })
 
@@ -40,7 +44,7 @@ vim.diagnostic.config({
 if not vim.lsp.is_enabled("clangd") then
   ---@type vim.lsp.Config
   vim.lsp.config("clangd", {
-    cmd = { "clangd", "--background-index" },
+    cmd = { "/usr/lib/llvm/23/bin/clangd", "--background-index" },
     filetypes = { "c", "cpp", "objc", "objcpp", "cuda", "proto" },
     root_markers = { "compile_commands.json", ".clangd", ".git" },
   })
@@ -66,3 +70,10 @@ vim.lsp.enable("lua_ls")
 
 -- make clangd view C header files as using C syntax
 vim.g.c_syntax_for_h = 1
+
+vim.lsp.config("shell_lsp", {
+  cmd = { "shell-lsp" },
+  filetypes = { "bash", "sh", "zsh" },
+  root_markers = { ".git" },
+})
+vim.lsp.enable("shell_lsp")
