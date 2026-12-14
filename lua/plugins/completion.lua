@@ -88,4 +88,9 @@ return {
       })
     end,
   },
+  -- rustaceanvim
+  {
+    "mrcjkb/rustaceanvim",
+    version = "^9",
+  },
 }

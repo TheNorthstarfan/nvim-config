@@ -77,3 +77,18 @@ vim.lsp.config("shell_lsp", {
   root_markers = { ".git" },
 })
 vim.lsp.enable("shell_lsp")
+
+vim.lsp.config("rust_analyzer", {
+  filetypes = { "rust", "toml", "lock" },
+  root_markers = { "Cargo.toml", "Cargo.lock", ".git" },
+  cmd = { "rust-analyzer" },
+  settings = {
+    ["rust-analyzer"] = {
+      cargo = {
+        allFeatures = true,
+      },
+      checkOnSave = true,
+    },
+  },
+})
+vim.lsp.enable("rust_analyzer")

@@ -82,6 +82,9 @@ return {
             max_depth = 4,
           },
         },
+        menu = {
+          preview = false,
+        },
       })
       -- add icon to which-key
       require("which-key").add({
@@ -102,7 +105,23 @@ return {
     keys = {
       { "<leader>Z", "<CMD>ZenMode<CR>", mode = "n", desc = "Toggle Zen Mode" },
     },
-    opts = {},
+    opts = {
+      window = {
+        -- disable centre
+        backdrop = 1,
+        width = 1,
+        height = 1,
+        options = {
+          number = false,
+          relativenumber = false,
+          signcolumn = "no",
+          winbar = "",
+        },
+      },
+      plugins = {
+        twilight = { enabled = true },
+      },
+    },
     dependencies = { "folke/twilight.nvim", opts = { treesitter = true }, lazy = true },
   },
 }
